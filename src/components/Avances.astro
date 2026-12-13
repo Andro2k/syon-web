@@ -1,0 +1,16 @@
+---
+const avances = [
+  ['Interfaz', '11 dic 2026', 'Ajustes', 'Páginas de General, Apariencia, Conexiones y Acerca de.'],
+  ['Integración', '6 dic 2026', 'Webhooks', 'Envía eventos de tu directo a Discord u otros servicios.'],
+  ['Voz', '4 dic 2026', 'Nueva voz', 'El texto a voz pasa a usar Supertonic-3.'],
+  ['Directo', '4 dic 2026', 'Recompensas en OBS', 'Los canjes de tu comunidad aparecen en pantalla.'],
+];
+---
+<section id="avances"><div class="col">
+  <p class="etiqueta punto">Últimos avances</p>
+  <div class="rejilla cuatro">
+    {avances.map(([tipo, fecha, titulo, texto]) => (
+      <article><p class="etiqueta fila"><span>{tipo}</span><span>{fecha}</span></p><h3>{titulo}</h3><p>{texto}</p></article>
+    ))}
+  </div>
+</div></section>
