@@ -1,65 +1,39 @@
 ---
-import { TARGET, DOWNLOAD_URL } from "../config.js";
-const units = [
-    ["d", "días"],
-    ["h", "horas"],
-    ["m", "minutos"],
-    ["s", "segundos"],
-];
+import { TARGET } from '../config.js';
+const units = [['d', 'días'], ['h', 'horas'], ['m', 'minutos'], ['s', 'segundos']];
 ---
-
-<section
-    id="cuenta"
-    data-target={TARGET}
-    aria-label="Cuenta atrás para el regalo de Navidad"
->
-    <div class="reloj" role="timer">
-        {units.map(([key, label]) => (
-            <div>
-                <strong data-u={key}>--</strong>
-                <span>{label}</span>
-            </div>
-        ))}
-    </div>
-    <p class="nota">
-        Un regalo de Navidad: 24 de diciembre, 23:59 (hora de Ecuador).
-    </p>
-    <div class="final" hidden>
-        <h2>Feliz Navidad</h2>
-        {DOWNLOAD_URL ? (
-            <a class="boton" href={DOWNLOAD_URL}>
-                Descargar SYON
-            </a>
-        ) : (
-            <p>La descarga llega muy pronto.</p>
-        )}
-    </div>
+<section id="cuenta" data-target={TARGET} aria-label="Cuenta atrás para el regalo de Navidad">
+  <div class="reloj" role="timer">
+    {units.map(([key, label]) => (
+      <div><strong data-u={key}>--</strong><span>{label}</span></div>
+    ))}
+  </div>
+  <p class="nota">Un regalo de Navidad: 24 de diciembre, 23:59 (hora de Ecuador).</p>
+  <div class="final" hidden>
+    <h2>Feliz Navidad</h2>
+    <p>Abriendo el estreno…</p>
+  </div>
 </section>
 <script is:inline>
-    (() => {
-        const root = document.getElementById("cuenta");
-        const end = Date.parse(root.dataset.target);
-        let timer;
-        const tick = () => {
-            const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-            const v = {
-                d: Math.floor(left / 86400),
-                h: Math.floor(left / 3600) % 24,
-                m: Math.floor(left / 60) % 60,
-                s: left % 60,
-            };
-            for (const k in v)
-                root.querySelector(`[data-u="${k}"]`).textContent = String(
-                    v[k],
-                ).padStart(2, "0");
-            if (left === 0) {
-                root.querySelector(".reloj").hidden = true;
-                root.querySelector(".nota").hidden = true;
-                root.querySelector(".final").hidden = false;
-                clearInterval(timer);
-            }
-        };
-        timer = setInterval(tick, 1000);
-        tick();
-    })();
+  (() => {
+    const root = document.getElementById('cuenta');
+    const end = Date.parse(root.dataset.target);
+    let timer;
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      const v = { d: Math.floor(left / 86400), h: Math.floor(left / 3600) % 24,
+                  m: Math.floor(left / 60) % 60, s: left % 60 };
+      for (const k in v) root.querySelector(`[data-u="${k}"]`).textContent = String(v[k]).padStart(2, '0');
+      if (left === 0) {
+        root.querySelector('.reloj').hidden = true;
+        root.querySelector('.nota').hidden = true;
+        root.querySelector('.final').hidden = false;
+        clearInterval(timer);
+        // Netlify sirve el estreno al recargar; la pausa evita un bucle si el reloj del visitante va adelantado.
+        setTimeout(() => location.reload(), 15000);
+      }
+    };
+    timer = setInterval(tick, 1000);
+    tick();
+  })();
 </script>

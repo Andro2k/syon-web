@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Avances from '../components/Avances.astro';
+import Features from '../components/Features.astro';
+import { DOWNLOAD_URL } from '../config.js';
+---
+<Base titulo="SYON ya está aquí" accion="Descargar">
+  <section id="regalo"><div class="col hero">
+    <p class="pildora">Feliz Navidad</p>
+    <h1>SYON<br />ya está aquí</h1>
+    <p class="intro">Nuestro regalo para tu directo en Kick y Twitch.</p>
+    <p class="acciones">
+      {DOWNLOAD_URL
+        ? <a class="boton" href={DOWNLOAD_URL}>Descargar SYON</a>
+        : <span class="boton borde">La descarga llega muy pronto</span>}
+      <a class="boton borde" href="#funciones">Qué hace</a>
+    </p>
+  </div></section>
+  <Features />
+  <Avances />
+</Base>

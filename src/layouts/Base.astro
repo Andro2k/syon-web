@@ -1,0 +1,30 @@
+---
+import '../styles.css';
+const { titulo, accion } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="SYON, una app para tu directo en Kick y Twitch. Cuenta atrás hasta Navidad." />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>{titulo}</title>
+    <link rel="icon" type="image/svg+xml" href="/syon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  </head>
+  <body>
+    <header><div class="col barra">
+      <a class="marca" href="/"><img src="/syon.svg" alt="" width="28" height="28" />SYON</a>
+      <nav><a href="#avances">Avances</a><a href="#funciones">Funciones</a></nav>
+      <a class="boton" href="#regalo">{accion}</a>
+    </div></header>
+    <main><slot /></main>
+    <footer><div class="col relleno">
+      <a class="marca" href="/"><img src="/syon.svg" alt="" width="36" height="36" />SYON</a>
+      <p class="intro">Tu directo en Kick y Twitch, bajo control.</p>
+      <p class="etiqueta">© 2026 SYON</p>
+    </div></footer>
+    </body>
+</html>

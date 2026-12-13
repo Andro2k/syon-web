@@ -1,120 +1,35 @@
 ---
-import Countdown from "../components/Countdown.astro";
-import Avances from "../components/Avances.astro";
-import Features from "../components/Features.astro";
-import "../styles.css";
+import Base from '../layouts/Base.astro';
+import Countdown from '../components/Countdown.astro';
+import Avances from '../components/Avances.astro';
+import Features from '../components/Features.astro';
 ---
-
-<!doctype html>
-<html lang="es">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta
-            name="description"
-            content="SYON, una app para tu directo en Kick y Twitch. Cuenta atrás hasta Navidad."
-        />
-        <meta name="theme-color" content="#0a0a0a" />
-        <title>SYON: un regalo de Navidad</title>
-        <link rel="icon" type="image/svg+xml" href="/syon.svg" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link
-            rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-        />
-    </head>
-    <body>
-        <header>
-            <div class="col barra">
-                <a class="marca" href="/">
-                    <img src="/syon.svg" alt="" width="28" height="28" />
-                    SYON
-                </a>
-                <nav>
-                    <a href="#avances">Avances</a>
-                    <a href="#funciones">Funciones</a>
-                </nav>
-                <a class="boton" href="#regalo">
-                    Ver el regalo
-                </a>
-            </div>
-        </header>
-        <main>
-            <section>
-                <div class="col hero">
-                    <p class="pildora">Para Kick y Twitch</p>
-                    <h1 aria-label="Tu directo, bajo control en Kick y Twitch">
-                        Tu directo,
-                        <br />
-                        bajo control en
-                        <br />
-                        <span class="escribe" aria-hidden="true">
-                            <span id="palabra">Kick</span>
-                            <i></i>
-                        </span>
-                    </h1>
-                    <p class="intro">
-                        Comandos, voz y recompensas para tu comunidad, en una
-                        sola app.
-                    </p>
-                    <p class="acciones">
-                        <a class="boton" href="#regalo">
-                            Ver el regalo
-                        </a>
-                        <a class="boton borde" href="#funciones">
-                            Qué hace
-                        </a>
-                    </p>
-                </div>
-            </section>
-            <section id="regalo">
-                <div class="col relleno">
-                    <Countdown />
-                </div>
-            </section>
-            <Avances />
-            <Features />
-        </main>
-        <footer>
-            <div class="col relleno">
-                <a class="marca" href="/">
-                    <img src="/syon.svg" alt="" width="36" height="36" />
-                    SYON
-                </a>
-                <p class="intro">Tu directo en Kick y Twitch, bajo control.</p>
-                <p class="etiqueta">© 2026 SYON</p>
-            </div>
-        </footer>
-        <script is:inline>
-            (() => {
-                if (matchMedia("(prefers-reduced-motion: reduce)").matches)
-                    return;
-                const el = document.getElementById("palabra");
-                const palabras = [
-                    "Kick",
-                    "Twitch",
-                    "tus comandos",
-                    "tu voz",
-                    "OBS",
-                ];
-                let i = 0,
-                    n = palabras[0].length,
-                    borrando = true;
-                const paso = () => {
-                    n += borrando ? -1 : 1;
-                    el.textContent = palabras[i].slice(0, n);
-                    let espera = borrando ? 45 : 85;
-                    if (borrando && n === 0) {
-                        borrando = false;
-                        i = (i + 1) % palabras.length;
-                    } else if (!borrando && n === palabras[i].length) {
-                        borrando = true;
-                        espera = 1700;
-                    }
-                    setTimeout(paso, espera);
-                };
-                setTimeout(paso, 1700);
-            })();
-        </script>
-    </body>
-</html>
+<Base titulo="SYON: un regalo de Navidad" accion="Ver el regalo">
+      <section><div class="col hero">
+        <p class="pildora">Para Kick y Twitch</p>
+        <h1 aria-label="Tu directo, bajo control en Kick y Twitch">Tu directo,<br />bajo control en<br />
+          <span class="escribe" aria-hidden="true"><span id="palabra">Kick</span><i></i></span></h1>
+        <p class="intro">Comandos, voz y recompensas para tu comunidad, en una sola app.</p>
+        <p class="acciones"><a class="boton" href="#regalo">Ver el regalo</a><a class="boton borde" href="#funciones">Qué hace</a></p>
+      </div></section>
+      <section id="regalo"><div class="col relleno"><Countdown /></div></section>
+      <Avances />
+      <Features />
+    <script is:inline>
+      (() => {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const el = document.getElementById('palabra');
+        const palabras = ['Kick', 'Twitch', 'tus comandos', 'tu voz', 'OBS'];
+        let i = 0, n = palabras[0].length, borrando = true;
+        const paso = () => {
+          n += borrando ? -1 : 1;
+          el.textContent = palabras[i].slice(0, n);
+          let espera = borrando ? 45 : 85;
+          if (borrando && n === 0) { borrando = false; i = (i + 1) % palabras.length; }
+          else if (!borrando && n === palabras[i].length) { borrando = true; espera = 1700; }
+          setTimeout(paso, espera);
+        };
+        setTimeout(paso, 1700);
+      })();
+    </script>
+</Base>
