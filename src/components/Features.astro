@@ -1,0 +1,10 @@
+---
+const features = [
+  ['Comandos', 'Responde a tu chat de Kick y Twitch desde un mismo lugar.'],
+  ['Voz', 'Convierte los mensajes en voz para que no pierdas el hilo del directo.'],
+  ['Recompensas', 'Haz que los canjes de tu comunidad se vean en OBS.'],
+];
+---
+<section class="features">
+  {features.map(([title, text]) => <article><h3>{title}</h3><p>{text}</p></article>)}
+</section>

@@ -1,0 +1,24 @@
+:root { color-scheme: dark; --fondo: #07090f; --texto: #eef1f8; --suave: #8e97ab; --linea: #222838; --acento: #8fb4ff; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--fondo); color: var(--texto); font: 1rem/1.6 'Space Grotesk', system-ui, sans-serif; }
+header, main, footer { max-width: 68rem; margin: auto; padding: 1.5rem; }
+header { letter-spacing: .15em; border-bottom: 1px solid var(--linea); }
+main { padding-top: clamp(3rem, 10vh, 7rem); }
+h1 { font-size: clamp(2.6rem, 8vw, 5.5rem); line-height: 1.02; letter-spacing: -.035em; max-width: 14ch; }
+.rota { display: inline-grid; color: var(--acento); }
+.rota > span { grid-area: 1 / 1; animation: rota 6s infinite; }
+.rota > span + span { opacity: 0; animation-delay: -3s; }
+@keyframes rota { 0%, 45% { opacity: 1; } 50%, 95% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .rota > span { animation: none; } }
+#cuenta { margin: 4rem 0 5rem; }
+[hidden] { display: none !important; }
+.reloj { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--linea); padding-block: 1.5rem; }
+.reloj strong { display: block; font-size: clamp(2.4rem, 10vw, 7rem); font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.reloj span, .nota, .features p, footer { color: var(--suave); }
+.reloj span { font-size: .85rem; }
+.nota { margin-top: 1rem; }
+.final h2 { font-size: clamp(3rem, 10vw, 6rem); color: var(--acento); }
+.boton { display: inline-block; background: var(--acento); color: var(--fondo); padding: .8rem 1.4rem; border-radius: .4rem; text-decoration: none; font-weight: 700; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; }
+.features article { border-top: 1px solid var(--linea); padding-top: 1rem; }
+footer { margin-top: 4rem; font-size: .85rem; }
