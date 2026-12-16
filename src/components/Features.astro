@@ -1,18 +1,53 @@
 ---
 const features = [
-  ['Comandos', 'Responde a tu chat de Kick y Twitch desde un mismo lugar.', [['Kick', 'Sí'], ['Twitch', 'Sí']]],
-  ['Voz', 'Convierte los mensajes en voz para que no pierdas el hilo del directo.', [['Motor', 'Supertonic-3'], ['Idioma', 'Español']]],
-  ['Recompensas', 'Haz que los canjes de tu comunidad se vean en tu directo.', [['Pantalla', 'OBS'], ['Avisos', 'Webhooks']]],
+    [
+        "Comandos",
+        "Responde a tu chat de Kick y Twitch desde un mismo lugar.",
+        [
+            ["Kick", "Sí"],
+            ["Twitch", "Sí"],
+        ],
+    ],
+    [
+        "Voz",
+        "Convierte los mensajes en voz para que no pierdas el hilo del directo.",
+        [
+            ["Motor", "Supertonic-3"],
+            ["Idioma", "Español"],
+        ],
+    ],
+    [
+        "Recompensas",
+        "Haz que los canjes de tu comunidad se vean en tu directo.",
+        [
+            ["Pantalla", "OBS"],
+            ["Avisos", "Webhooks"],
+        ],
+    ],
 ];
 ---
-<section id="funciones"><div class="col relleno">
-  <h2>Tu directo, en un solo lugar.</h2>
-  <p class="intro">Comandos, voz y recompensas sin saltar entre herramientas.</p>
-  <div class="rejilla tres">
-    {features.map(([title, text, filas]) => (
-      <article><h3>{title}</h3><p>{text}</p>
-        <dl>{filas.map(([k, v]) => <div class="fila"><dt class="etiqueta">{k}</dt><dd>{v}</dd></div>)}</dl>
-      </article>
-    ))}
-  </div>
-</div></section>
+
+<section id="funciones">
+    <div class="col relleno">
+        <h2>Tu directo, en un solo lugar.</h2>
+        <p class="intro">
+            Comandos, voz y recompensas sin saltar entre herramientas.
+        </p>
+        <div class="rejilla tres">
+            {features.map(([title, text, filas]) => (
+                <article>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                    <dl>
+                        {filas.map(([k, v]) => (
+                            <div class="fila">
+                                <dt class="etiqueta">{k}</dt>
+                                <dd>{v}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </article>
+            ))}
+        </div>
+    </div>
+</section>
