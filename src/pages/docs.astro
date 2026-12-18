@@ -2,14 +2,14 @@
 import Base from '../layouts/Base.astro';
 const indice = [['instalar', 'Instalar'], ['conectar', 'Conectar plataformas'], ['comandos', 'Comandos y música'], ['overlays', 'Overlays en OBS'], ['voz', 'Voz'], ['webhooks', 'Webhooks'], ['actualizar', 'Actualizar'], ['datos', 'Datos y licencia']];
 ---
-<Base titulo="Docs · SYON" accion="Descargar">
+<Base titulo="Docs · SYON" accion="Descargar" accionHref="/descargar">
   <section><div class="col relleno doc">
     <aside>{indice.map(([id, t]) => <a href={'#' + id}>{t}</a>)}</aside>
     <div>
       <p class="etiqueta">Docs</p>
       <h1 class="titulo">Guía de SYON</h1>
       <h2 id="instalar">Instalar</h2>
-      <p>Descarga <code>SYON-0.10.1-setup.exe</code> desde GitHub Releases y ejecútalo. No pide permisos de administrador. El instalador descarga el modelo de voz, así que conviene tener conexión; si falla, ejecútalo otra vez para completarlo.</p>
+      <p>Pulsa <a href="/descargar">Descargar</a>: te lleva al instalador de la última versión (<code>SYON-&lt;versión&gt;-setup.exe</code>). Ejecútalo. No pide permisos de administrador. El instalador descarga el modelo de voz, así que conviene tener conexión; si falla, ejecútalo otra vez para completarlo.</p>
       <p>Si SmartScreen avisa, pulsa <b>Más información</b> y <b>Ejecutar de todas formas</b>: el instalador no está firmado.</p>
       <h2 id="conectar">Conectar plataformas</h2>
       <ul>
