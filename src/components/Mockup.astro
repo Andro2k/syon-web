@@ -1,32 +1,44 @@
 ---
-const grupos = [['En directo', ['Panel', 'Chat']], ['Contenido', ['Comandos', 'Recompensas', 'Música', 'Voz', 'Widgets']], ['Aplicación', ['Registro', 'Ajustes']]];
+const grupos = [['En directo', ['Panel', 'Chat']], ['Contenido', ['Comandos', 'Recompensas', 'Música', 'Voz', 'Widgets']]];
 const mensajes = [
-  ['T', 'luna_play', 'Suscriptor', '¡Buenas! ¿Qué juego toca hoy?'],
-  ['K', 'pixelfox', 'VIP', 'jajaja ese final estuvo increíble'],
-  ['T', 'nico_mod', 'Moderador', '!sr lofi beats'],
-  ['K', 'streamer', 'Streamer', 'Ya suena en directo, gracias nico'],
-  ['T', 'vero', '', 'Primer canje de recompensa del día'],
+  ['T', 'luna_play', 'oro', '18:06', '¡Buenas! ¿Qué juego toca hoy?'],
+  ['K', 'pixelfox', 'verde', '18:06', 'jajaja ese final estuvo increíble'],
+  ['T', 'nico_mod', 'rojo', '18:07', '!sr lofi beats'],
+  ['K', 'streamer', 'oro', '18:07', 'Ya suena en directo, gracias nico'],
+  ['T', 'vero', 'verde', '18:08', 'me encanta cómo funciona el bot'],
 ];
+const pestanas = ['Moderación', 'Antispam', 'Overlay', 'Vista'];
 ---
 <section id="app"><div class="col relleno">
   <h2>Así se ve.</h2>
-  <p class="intro">El chat de Kick y Twitch en una sola pantalla, con la música y el estado de tus plataformas siempre a la vista.</p>
+  <p class="intro">El chat de Kick y Twitch en una sola pantalla, con la moderación a un lado y la música y tus plataformas siempre a la vista.</p>
   <figure>
     <div class="ventana">
-      <div class="barra-v"><img src="/syon.svg" alt="" width="16" height="16" /><span>SYON</span><span class="ctrl">—&nbsp;&nbsp;▢&nbsp;&nbsp;✕</span></div>
+      <div class="titulo-v"><img src="/syon.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /><span>SYON</span><span class="ctrl">—&nbsp;&nbsp;&nbsp;▢&nbsp;&nbsp;&nbsp;✕</span></div>
+      <div class="ruta"><i class="ic"></i><span>←</span><span class="ap">→</span><b>SYON</b><span>›</span><span>En directo</span><span>›</span><em>Chat</em></div>
       <nav class="lateral">
-        {grupos.map(([g, items]) => (<><p class="grupo">{g}</p>{items.map((i) => <span class:list={['item', { activo: i === 'Chat' }]}>{i}</span>)}</>))}
+        {grupos.map(([g, items]) => (<><p class="grupo">{g}</p>{items.map((i) => <span class:list={['item', { activo: i === 'Chat' }]}><i class="ic"></i>{i}</span>)}</>))}
+        <span class="fondo-lat"><span class="item"><i class="ic"></i>Registro</span><span class="item"><i class="ic"></i>Ajustes</span></span>
       </nav>
-      <div class="pagina">
-        <h3>Chat</h3>
-        <ol class="mensajes">
-          {mensajes.map(([p, u, rol, t], i) => (
-            <li style={`--i:${i}`}><b class={'pl ' + p}>{p}</b><span class="u">{u}</span>{rol && <em>{rol}</em>}<span class="t">{t}</span></li>
-          ))}
-        </ol>
-        <div class="enviar"><span>Escribe un mensaje…</span><small>Enviar a: todas las plataformas</small><b>Enviar</b></div>
+      <div class="centro">
+        <div class="cab"><span>Enviar a: todas las plataformas</span><span class="tabs">{pestanas.map((t, i) => <u class:list={{ on: i === 0 }}>{t}</u>)}</span></div>
+        <div class="cuerpo">
+          <ol class="mensajes">
+            {mensajes.map(([p, u, c, h, t], i) => (
+              <li style={`--i:${i}`}>
+                <span class={'av ' + p}><b>{u[0].toUpperCase()}</b></span>
+                <div><p class="meta"><span class={'pastilla ' + c}>{u}</span><small>{h}</small></p><p class="burbuja">{t}</p></div>
+              </li>
+            ))}
+          </ol>
+          <aside class="panel">
+            <h4>Usuarios silenciados</h4><p>Sus mensajes se siguen viendo, pero no activan comandos ni widgets.</p><span class="campo">Nombre de usuario<b>Añadir</b></span>
+            <h4>Palabras prohibidas</h4><p>Un mensaje que contenga alguna no ejecuta comandos ni se lee en voz alta.</p><span class="campo">Palabra o frase<b>Añadir</b></span>
+          </aside>
+        </div>
+        <div class="enviar"><span>Escribe un mensaje…</span><b>→ Enviar</b></div>
       </div>
-      <div class="estado"><span><i class="ok"></i>Kick conectado</span><span><i class="ok"></i>Twitch conectado</span><span class="musica">♪ lofi beats</span></div>
+      <div class="estado"><span>♪ No suena nada</span><span class="der"><small>8</small><i class="K">K</i><i class="T">T</i></span></div>
     </div>
     <figcaption class="etiqueta">Ilustración de la interfaz</figcaption>
   </figure>
@@ -34,34 +46,48 @@ const mensajes = [
 <style>
   figure { margin: 2.5rem 0 0; }
   figcaption { margin-top: .8rem; text-align: center; }
-  .ventana { --f: #1a1b26; --lat: #16161e; --bor: #292e42; --tx: #c0caf5; --mu: #565f89; --pr: #7aa2f7;
-    display: grid; grid-template: 2.1rem 1fr 1.9rem / 11rem 1fr; height: 25rem; max-width: 58rem; margin: auto;
+  .ventana { --f: #0b0b0b; --pan: #0f0f0f; --bor: #232323; --tx: #ececec; --mu: #8a8a8a; --bub: #1e1e1e;
+    display: grid; grid-template: 1.9rem 2.6rem 1fr 1.8rem / 11.5rem 1fr; height: 31rem; max-width: 62rem; margin: auto;
     background: var(--f); color: var(--tx); border: 1px solid var(--bor); border-radius: .7rem; overflow: hidden;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 80px rgba(122, 162, 247, .08); font-size: .82rem; text-align: left; }
-  .barra-v { grid-column: 1 / -1; display: flex; align-items: center; gap: .5rem; padding: 0 .8rem; background: var(--lat); border-bottom: 1px solid var(--bor); color: var(--mu); }
-  .barra-v span:first-of-type { color: var(--tx); font-weight: 600; letter-spacing: .08em; }
-  .ctrl { margin-left: auto; letter-spacing: 0; }
-  .lateral { background: var(--lat); border-right: 1px solid var(--bor); padding: .8rem .6rem; display: flex; flex-direction: column; gap: .15rem; overflow: hidden; }
-  .grupo { font: .62rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--mu); margin: .7rem .5rem .3rem; }
-  .grupo:first-child { margin-top: 0; }
-  .item { padding: .35rem .6rem; border-radius: .35rem; color: var(--mu); }
-  .item.activo { background: #7aa2f722; color: var(--pr); }
-  .pagina { padding: 1rem 1.2rem; display: flex; flex-direction: column; min-width: 0; }
-  h3 { font-size: 1rem; margin: 0 0 .8rem; }
-  .mensajes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .55rem; flex: 1; overflow: hidden; }
-  .mensajes li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem; animation: entra 14s infinite backwards; animation-delay: calc(var(--i) * 1.8s); }
-  .pl { display: inline-grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: .25rem; font: .6rem var(--mono); color: #0a0a0a; }
-  .pl.K { background: #53fc18; } .pl.T { background: #a970ff; }
-  .u { font-weight: 600; color: var(--pr); }
-  em { font: normal .62rem var(--mono); color: var(--mu); border: 1px solid var(--bor); border-radius: .25rem; padding: 0 .3rem; }
-  .t { flex-basis: 100%; padding-left: 1.55rem; color: var(--tx); }
-  .enviar { display: flex; align-items: center; gap: .8rem; border: 1px solid var(--bor); border-radius: .4rem; padding: .45rem .6rem; color: var(--mu); }
-  .enviar small { margin-left: auto; font-size: .7rem; }
-  .enviar b { background: var(--pr); color: #1a1b26; border-radius: .3rem; padding: .15rem .6rem; font-weight: 600; }
-  .estado { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.2rem; padding: 0 .9rem; background: var(--lat); border-top: 1px solid var(--bor); color: var(--mu); font-size: .72rem; }
-  .ok { display: inline-block; width: .45rem; height: .45rem; border-radius: 50%; background: #9ece6a; margin-right: .4rem; }
-  .musica { margin-left: auto; color: var(--tx); }
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .7), 0 0 80px rgba(143, 180, 255, .07); font-size: .8rem; text-align: left; }
+  .titulo-v { grid-column: 1 / -1; display: flex; align-items: center; gap: .5rem; padding: 0 .8rem; color: var(--mu); }
+  .titulo-v span:nth-child(2) { color: var(--tx); }
+  .ctrl { margin-left: auto; }
+  .ruta { grid-column: 1 / -1; display: flex; align-items: center; gap: .7rem; padding: 0 .9rem; color: var(--mu); }
+  .ruta b { color: var(--tx); font-weight: 500; } .ruta em { color: var(--tx); font-style: normal; } .ruta .ap { opacity: .4; }
+  .ic { display: inline-block; width: .8rem; height: .8rem; border: 1.5px solid currentColor; border-radius: .25rem; margin-right: .6rem; vertical-align: -.1rem; }
+  .ruta .ic { margin: 0; }
+  .lateral { padding: .6rem .6rem .5rem; display: flex; flex-direction: column; gap: .15rem; }
+  .grupo { font-size: .7rem; color: var(--mu); margin: .5rem .6rem .25rem; }
+  .item { padding: .38rem .6rem; border-radius: .4rem; display: block; }
+  .item.activo { background: #1d1d1d; font-weight: 600; }
+  .fondo-lat { margin-top: auto; display: flex; flex-direction: column; gap: .15rem; }
+  .centro { border: 1px solid var(--bor); border-radius: .5rem; margin: 0 .6rem .4rem 0; display: flex; flex-direction: column; min-width: 0; background: var(--pan); overflow: hidden; }
+  .cab { display: flex; align-items: center; justify-content: space-between; padding: .7rem .8rem; border-bottom: 1px solid var(--bor); color: var(--mu); }
+  .tabs { display: flex; gap: .9rem; } .tabs u { text-decoration: none; } .tabs .on { color: var(--tx); background: #1d1d1d; padding: .15rem .5rem; border-radius: .3rem; }
+  .cuerpo { flex: 1; display: grid; grid-template-columns: 1fr 15rem; min-height: 0; }
+  .mensajes { list-style: none; margin: 0; padding: .9rem 1rem; display: flex; flex-direction: column; gap: .8rem; overflow: hidden; }
+  .mensajes li { display: flex; gap: .7rem; animation: entra 15s infinite backwards; animation-delay: calc(var(--i) * 1.8s); }
+  .av { position: relative; flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #3a3a55, #5b3a55); font-size: .75rem; }
+  .av::after { content: ''; position: absolute; right: -.15rem; bottom: -.1rem; width: .7rem; height: .7rem; border-radius: 50%; border: 2px solid var(--pan); }
+  .av.K::after { background: #53fc18; } .av.T::after { background: #a970ff; }
+  .meta { display: flex; align-items: center; gap: .5rem; margin: 0 0 .25rem; } .meta small { color: var(--mu); }
+  .pastilla { font-size: .66rem; border: 1px solid; border-radius: 99px; padding: 0 .45rem; }
+  .oro { color: #d6e06a; border-color: #6e7330; } .verde { color: #5fd38a; border-color: #2f6b47; } .rojo { color: #e08a7a; border-color: #7a3a30; }
+  .burbuja { margin: 0; background: var(--bub); border-radius: .5rem; padding: .45rem .7rem; width: fit-content; max-width: 100%; }
+  .panel { border-left: 1px solid var(--bor); padding: .9rem; overflow: hidden; }
+  h4 { margin: 0 0 .3rem; font-size: .9rem; } .panel h4:nth-of-type(2) { margin-top: 1.1rem; }
+  .panel p { margin: 0 0 .6rem; color: var(--mu); font-size: .68rem; }
+  .campo { display: flex; align-items: center; gap: .4rem; border: 1px solid var(--bor); border-radius: .4rem; padding: .4rem .5rem; color: var(--mu); font-size: .72rem; }
+  .campo b { margin-left: auto; color: var(--tx); font-weight: 500; border: 1px solid var(--bor); border-radius: .3rem; padding: .1rem .4rem; }
+  .enviar { display: flex; align-items: center; gap: .6rem; border-top: 1px solid var(--bor); padding: .6rem .7rem; color: var(--mu); }
+  .enviar b { margin-left: auto; background: #f4f4f4; color: #0a0a0a; border-radius: .35rem; padding: .3rem .8rem; font-weight: 500; }
+  .estado { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 0 .9rem; color: var(--mu); font-size: .72rem; }
+  .der { display: flex; align-items: center; gap: .5rem; }
+  .estado i { font: normal .6rem var(--mono); width: 1.1rem; height: 1.1rem; display: grid; place-items: center; border-radius: .25rem; color: #0a0a0a; }
+  .estado .K { background: #53fc18; } .estado .T { background: #a970ff; }
   @keyframes entra { 0% { opacity: 0; transform: translateY(.6rem); } 5%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
-  @media (max-width: 40rem) { .ventana { grid-template-columns: 1fr; height: 22rem; } .lateral, .enviar small, .estado span:nth-child(2) { display: none; } }
+  @media (max-width: 54rem) { .cuerpo { grid-template-columns: 1fr; } .panel { display: none; } }
+  @media (max-width: 40rem) { .ventana { grid-template: 1.9rem 2.6rem 1fr 1.8rem / 1fr; height: 24rem; } .lateral { display: none; } .centro { margin: 0 .6rem .4rem; } .tabs { display: none; } }
   @media (prefers-reduced-motion: reduce) { .mensajes li { animation: none; } }
 </style>

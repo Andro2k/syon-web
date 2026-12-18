@@ -20,7 +20,7 @@ export function iniciar(contenedor, svg) {
   const material = new MeshStandardMaterial({ color: 0xf2f2f2, metalness: 0.3, roughness: 0.35 });
   const pieza = new Group();
   for (const trazo of new SVGLoader().parse(svg).paths) {
-    for (const forma of SVGLoader.createShapes(trazo)) {
+    for (const forma of trazo.toShapes()) {
       const geo = new ExtrudeGeometry(forma, { depth: 90, curveSegments: 18, bevelEnabled: true, bevelThickness: 16, bevelSize: 12, bevelSegments: 5 });
       pieza.add(new Mesh(geo, material));
     }
