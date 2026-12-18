@@ -2,10 +2,14 @@
 import Base from '../layouts/Base.astro';
 import Avances from '../components/Avances.astro';
 import Features from '../components/Features.astro';
+import Logo3D from '../components/Logo3D.astro';
+import Marquee from '../components/Marquee.astro';
+import Mockup from '../components/Mockup.astro';
 import { DOWNLOAD_URL } from '../config.js';
 ---
 <Base titulo="SYON ya está aquí" accion="Descargar" accionHref="/descargar">
   <section id="regalo"><div class="col hero">
+    <Logo3D />
     <p class="pildora">Feliz Navidad</p>
     <h1>SYON<br />ya está aquí</h1>
     <p class="intro">Nuestro regalo para tu directo en Kick y Twitch.</p>
@@ -16,6 +20,8 @@ import { DOWNLOAD_URL } from '../config.js';
       <a class="boton borde" href="#funciones">Qué hace</a>
     </p>
   </div></section>
+  <Marquee />
+  <Mockup />
   <Features />
   <Avances />
 </Base>

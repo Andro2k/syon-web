@@ -1,0 +1,17 @@
+---
+const chips = ['Comandos', 'Kick', 'Twitch', 'Chat unificado', 'Antispam', 'Recompensas', 'Overlays para OBS', 'Voz local', 'Música de YouTube', 'Webhooks', 'Temas', 'Actualizaciones'];
+---
+<section class="cinta" aria-label="Qué incluye SYON">
+  <div class="pista">
+    {[0, 1].map((i) => <ul aria-hidden={i === 1 ? 'true' : undefined}>{chips.map((c) => <li>{c}</li>)}</ul>)}
+  </div>
+</section>
+<style>
+  .cinta { overflow: hidden; padding: 1rem 0; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .pista { display: flex; width: max-content; animation: corre 40s linear infinite; }
+  .cinta:hover .pista { animation-play-state: paused; }
+  ul { display: flex; gap: .7rem; padding: 0 .35rem; list-style: none; margin: 0; }
+  li { border: 1px solid var(--linea); border-radius: .5rem; padding: .3rem .9rem; color: var(--suave); font-size: .9rem; white-space: nowrap; background: rgba(10, 10, 10, .6); }
+  @keyframes corre { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .pista { animation: none; } .cinta { overflow-x: auto; } }
+</style>

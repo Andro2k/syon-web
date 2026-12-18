@@ -1,5 +1,6 @@
 ---
 import '../styles.css';
+import Fondo from '../components/Fondo.astro';
 const enlaces = [['Docs', '/docs'], ['FAQ', '/faq'], ['Changelog', '/changelog']];
 const { titulo, accion, accionHref = '/#regalo', nav = enlaces } = Astro.props;
 ---
@@ -16,6 +17,7 @@ const { titulo, accion, accionHref = '/#regalo', nav = enlaces } = Astro.props;
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
   </head>
   <body>
+    <Fondo />
     <header><div class="col barra">
       <a class="marca" href="/"><img src="/syon.svg" alt="" width="28" height="28" />SYON</a>
       <nav>{nav.map(([texto, href]) => <a href={href}>{texto}</a>)}</nav>

@@ -1,0 +1,67 @@
+---
+const grupos = [['En directo', ['Panel', 'Chat']], ['Contenido', ['Comandos', 'Recompensas', 'Música', 'Voz', 'Widgets']], ['Aplicación', ['Registro', 'Ajustes']]];
+const mensajes = [
+  ['T', 'luna_play', 'Suscriptor', '¡Buenas! ¿Qué juego toca hoy?'],
+  ['K', 'pixelfox', 'VIP', 'jajaja ese final estuvo increíble'],
+  ['T', 'nico_mod', 'Moderador', '!sr lofi beats'],
+  ['K', 'streamer', 'Streamer', 'Ya suena en directo, gracias nico'],
+  ['T', 'vero', '', 'Primer canje de recompensa del día'],
+];
+---
+<section id="app"><div class="col relleno">
+  <h2>Así se ve.</h2>
+  <p class="intro">El chat de Kick y Twitch en una sola pantalla, con la música y el estado de tus plataformas siempre a la vista.</p>
+  <figure>
+    <div class="ventana">
+      <div class="barra-v"><img src="/syon.svg" alt="" width="16" height="16" /><span>SYON</span><span class="ctrl">—&nbsp;&nbsp;▢&nbsp;&nbsp;✕</span></div>
+      <nav class="lateral">
+        {grupos.map(([g, items]) => (<><p class="grupo">{g}</p>{items.map((i) => <span class:list={['item', { activo: i === 'Chat' }]}>{i}</span>)}</>))}
+      </nav>
+      <div class="pagina">
+        <h3>Chat</h3>
+        <ol class="mensajes">
+          {mensajes.map(([p, u, rol, t], i) => (
+            <li style={`--i:${i}`}><b class={'pl ' + p}>{p}</b><span class="u">{u}</span>{rol && <em>{rol}</em>}<span class="t">{t}</span></li>
+          ))}
+        </ol>
+        <div class="enviar"><span>Escribe un mensaje…</span><small>Enviar a: todas las plataformas</small><b>Enviar</b></div>
+      </div>
+      <div class="estado"><span><i class="ok"></i>Kick conectado</span><span><i class="ok"></i>Twitch conectado</span><span class="musica">♪ lofi beats</span></div>
+    </div>
+    <figcaption class="etiqueta">Ilustración de la interfaz</figcaption>
+  </figure>
+</div></section>
+<style>
+  figure { margin: 2.5rem 0 0; }
+  figcaption { margin-top: .8rem; text-align: center; }
+  .ventana { --f: #1a1b26; --lat: #16161e; --bor: #292e42; --tx: #c0caf5; --mu: #565f89; --pr: #7aa2f7;
+    display: grid; grid-template: 2.1rem 1fr 1.9rem / 11rem 1fr; height: 25rem; max-width: 58rem; margin: auto;
+    background: var(--f); color: var(--tx); border: 1px solid var(--bor); border-radius: .7rem; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 80px rgba(122, 162, 247, .08); font-size: .82rem; text-align: left; }
+  .barra-v { grid-column: 1 / -1; display: flex; align-items: center; gap: .5rem; padding: 0 .8rem; background: var(--lat); border-bottom: 1px solid var(--bor); color: var(--mu); }
+  .barra-v span:first-of-type { color: var(--tx); font-weight: 600; letter-spacing: .08em; }
+  .ctrl { margin-left: auto; letter-spacing: 0; }
+  .lateral { background: var(--lat); border-right: 1px solid var(--bor); padding: .8rem .6rem; display: flex; flex-direction: column; gap: .15rem; overflow: hidden; }
+  .grupo { font: .62rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--mu); margin: .7rem .5rem .3rem; }
+  .grupo:first-child { margin-top: 0; }
+  .item { padding: .35rem .6rem; border-radius: .35rem; color: var(--mu); }
+  .item.activo { background: #7aa2f722; color: var(--pr); }
+  .pagina { padding: 1rem 1.2rem; display: flex; flex-direction: column; min-width: 0; }
+  h3 { font-size: 1rem; margin: 0 0 .8rem; }
+  .mensajes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .55rem; flex: 1; overflow: hidden; }
+  .mensajes li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem; animation: entra 14s infinite backwards; animation-delay: calc(var(--i) * 1.8s); }
+  .pl { display: inline-grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: .25rem; font: .6rem var(--mono); color: #0a0a0a; }
+  .pl.K { background: #53fc18; } .pl.T { background: #a970ff; }
+  .u { font-weight: 600; color: var(--pr); }
+  em { font: normal .62rem var(--mono); color: var(--mu); border: 1px solid var(--bor); border-radius: .25rem; padding: 0 .3rem; }
+  .t { flex-basis: 100%; padding-left: 1.55rem; color: var(--tx); }
+  .enviar { display: flex; align-items: center; gap: .8rem; border: 1px solid var(--bor); border-radius: .4rem; padding: .45rem .6rem; color: var(--mu); }
+  .enviar small { margin-left: auto; font-size: .7rem; }
+  .enviar b { background: var(--pr); color: #1a1b26; border-radius: .3rem; padding: .15rem .6rem; font-weight: 600; }
+  .estado { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.2rem; padding: 0 .9rem; background: var(--lat); border-top: 1px solid var(--bor); color: var(--mu); font-size: .72rem; }
+  .ok { display: inline-block; width: .45rem; height: .45rem; border-radius: 50%; background: #9ece6a; margin-right: .4rem; }
+  .musica { margin-left: auto; color: var(--tx); }
+  @keyframes entra { 0% { opacity: 0; transform: translateY(.6rem); } 5%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+  @media (max-width: 40rem) { .ventana { grid-template-columns: 1fr; height: 22rem; } .lateral, .enviar small, .estado span:nth-child(2) { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .mensajes li { animation: none; } }
+</style>

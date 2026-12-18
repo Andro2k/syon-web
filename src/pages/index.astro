@@ -3,9 +3,13 @@ import Base from '../layouts/Base.astro';
 import Countdown from '../components/Countdown.astro';
 import Avances from '../components/Avances.astro';
 import Features from '../components/Features.astro';
+import Logo3D from '../components/Logo3D.astro';
+import Marquee from '../components/Marquee.astro';
+import Mockup from '../components/Mockup.astro';
 ---
 <Base titulo="SYON: un regalo de Navidad" accion="Ver el regalo" nav={[['Avances', '#avances'], ['Funciones', '#funciones']]}>
       <section><div class="col hero">
+        <Logo3D />
         <p class="pildora">Para Kick y Twitch</p>
         <h1 aria-label="Tu directo, bajo control en Kick y Twitch">Tu directo,<br />bajo control en<br />
           <span class="escribe" aria-hidden="true"><span id="palabra">Kick</span><i></i></span></h1>
@@ -13,6 +17,8 @@ import Features from '../components/Features.astro';
         <p class="acciones"><a class="boton" href="#regalo">Ver el regalo</a><a class="boton borde" href="#funciones">Qué hace</a></p>
       </div></section>
       <section id="regalo"><div class="col relleno"><Countdown /></div></section>
+      <Marquee />
+      <Mockup />
       <Avances />
       <Features />
     <script is:inline>
