@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { versiones } from '../data/changelog.js';
+---
+<Base titulo="Changelog · SYON" accion="Descargar">
+  <section><div class="col relleno">
+    <p class="etiqueta">Changelog</p>
+    <h1 class="titulo">Novedades de SYON</h1>
+    {versiones.map((v) => (
+      <article class="version" id={'v' + v.version}>
+        <h2>{v.version} <span class="etiqueta">{v.fecha}</span></h2>
+        <p class="etiqueta"><a href="https://github.com/Andro2k/SYON/releases">Releases en GitHub ↗</a></p>
+        {v.secciones.map(([nombre, items]) => (<><h3>{nombre}</h3><ul>{items.map((t) => <li>{t}</li>)}</ul></>))}
+      </article>
+    ))}
+  </div></section>
+</Base>

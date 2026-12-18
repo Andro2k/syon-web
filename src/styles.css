@@ -45,3 +45,20 @@ dl { margin-top: 1.5rem; } dl .fila { border-top: 1px solid var(--linea); paddin
 .final h2 { font-size: clamp(3rem, 10vw, 5rem); }
 @media (max-width: 52rem) { .cuatro { grid-template-columns: 1fr 1fr; } .tres { grid-template-columns: 1fr; } .barra nav { display: none; } }
 @media (max-width: 32rem) { .cuatro { grid-template-columns: 1fr; } }
+.titulo { font-size: clamp(2rem, 5vw, 3rem); font-weight: 500; letter-spacing: -.03em; margin: .4rem 0 2rem; }
+.doc { display: grid; grid-template-columns: 12rem 1fr; gap: 3rem; }
+.doc aside { position: sticky; top: 5rem; align-self: start; display: flex; flex-direction: column; gap: .6rem; font-size: .9rem; color: var(--suave); }
+.doc aside a:hover, .nota a, .version .etiqueta a:hover { color: var(--texto); }
+.doc h2, .version h2 { font-size: 1.4rem; font-weight: 500; margin-top: 2.5rem; scroll-margin-top: 5rem; }
+.doc p, .doc li, .version li, .faq p { color: var(--suave); max-width: 42rem; margin-top: .7rem; }
+.doc ul, .version ul { padding-left: 1.2rem; }
+.doc b { color: var(--texto); font-weight: 500; }
+code { font: .85em var(--mono); background: #151515; border: 1px solid var(--linea); border-radius: .25rem; padding: .05rem .35rem; color: var(--texto); }
+.version { border-top: 1px solid var(--linea); padding-top: 1rem; }
+.version h2 { margin-top: .5rem; display: flex; gap: 1rem; align-items: baseline; }
+.version h3 { margin-top: 1.2rem; }
+.faq details { border-top: 1px solid var(--linea); padding: 1rem 0; }
+.faq summary { cursor: pointer; font-weight: 500; list-style: none; }
+.faq summary::after { content: '+'; float: right; color: #777; font-family: var(--mono); }
+.faq details[open] summary::after { content: '−'; }
+@media (max-width: 52rem) { .doc { grid-template-columns: 1fr; } .doc aside { display: none; } }

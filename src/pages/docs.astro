@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+const indice = [['instalar', 'Instalar'], ['conectar', 'Conectar plataformas'], ['comandos', 'Comandos y música'], ['overlays', 'Overlays en OBS'], ['voz', 'Voz'], ['webhooks', 'Webhooks'], ['actualizar', 'Actualizar'], ['datos', 'Datos y licencia']];
+---
+<Base titulo="Docs · SYON" accion="Descargar">
+  <section><div class="col relleno doc">
+    <aside>{indice.map(([id, t]) => <a href={'#' + id}>{t}</a>)}</aside>
+    <div>
+      <p class="etiqueta">Docs</p>
+      <h1 class="titulo">Guía de SYON</h1>
+      <h2 id="instalar">Instalar</h2>
+      <p>Descarga <code>SYON-0.10.1-setup.exe</code> desde GitHub Releases y ejecútalo. No pide permisos de administrador. El instalador descarga el modelo de voz, así que conviene tener conexión; si falla, ejecútalo otra vez para completarlo.</p>
+      <p>Si SmartScreen avisa, pulsa <b>Más información</b> y <b>Ejecutar de todas formas</b>: el instalador no está firmado.</p>
+      <h2 id="conectar">Conectar plataformas</h2>
+      <ul>
+        <li>Abre <b>Ajustes → Conexiones</b> y usa el botón de cada plataforma.</li>
+        <li>Kick necesita el nombre del canal, el de la URL. Twitch escucha el canal de la cuenta con la que inicias sesión.</li>
+        <li>SYON se reconecta solo al abrir la aplicación.</li>
+      </ul>
+      <h2 id="comandos">Comandos y música</h2>
+      <p>El chat de Kick y Twitch se une en una sola pantalla, con comandos, filtros y antispam. Los comandos de música piden canciones de YouTube desde el chat:</p>
+      <ul>
+        <li><code>!sr</code> añade una canción a la cola, con un enlace de YouTube.</li>
+        <li><code>!skip</code>, <code>!pause</code> y <code>!resume</code> controlan la reproducción.</li>
+        <li><code>!song</code> dice qué suena. <code>!volume</code> cambia el volumen y <code>!playlist</code> usa tus playlists.</li>
+      </ul>
+      <h2 id="overlays">Overlays en OBS</h2>
+      <p>SYON abre un servidor local, solo accesible desde tu equipo, en el puerto 8090 por defecto. Cada página (alertas, chat, música y widgets) se añade a OBS como una fuente de <b>Navegador</b> con la dirección que genera la aplicación, que incluye un token. Las recompensas de puntos muestran imágenes, vídeos o sonidos por ahí.</p>
+      <h2 id="voz">Voz</h2>
+      <p>La voz por defecto es Supertonic-3, local y con español. También puedes usar las voces de Windows o las de Edge, que son en línea y envían el texto a Microsoft.</p>
+      <h2 id="webhooks">Webhooks</h2>
+      <p>SYON puede enviar los eventos que elijas a las direcciones que configures, también a Discord, con una firma para comprobar su origen. Se gestionan con el comando <code>syon webhooks</code>.</p>
+      <h2 id="actualizar">Actualizar</h2>
+      <p>SYON busca actualizaciones al abrir y avisa con una notificación; puedes desactivarlo en <b>Ajustes → General</b>. Para instalar, ve a <b>Ajustes → Acerca de → Buscar → Actualizar</b>. La firma del autor se comprueba antes de ejecutar el instalador.</p>
+      <h2 id="datos">Datos y licencia</h2>
+      <p>Tus ajustes, sesiones y registros quedan en <code>%USERPROFILE%\.SYON</code>. SYON es software libre bajo la GPL v3.0 o posterior; los pesos de la voz local tienen su propia licencia, OpenRAIL-M. No está afiliado a ninguna plataforma.</p>
+    </div>
+  </div></section>
+</Base>

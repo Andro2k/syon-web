@@ -1,6 +1,7 @@
 ---
 import '../styles.css';
-const { titulo, accion } = Astro.props;
+const enlaces = [['Docs', '/docs'], ['FAQ', '/faq'], ['Changelog', '/changelog']];
+const { titulo, accion, nav = enlaces } = Astro.props;
 ---
 <!doctype html>
 <html lang="es">
@@ -17,8 +18,8 @@ const { titulo, accion } = Astro.props;
   <body>
     <header><div class="col barra">
       <a class="marca" href="/"><img src="/syon.svg" alt="" width="28" height="28" />SYON</a>
-      <nav><a href="#avances">Avances</a><a href="#funciones">Funciones</a></nav>
-      <a class="boton" href="#regalo">{accion}</a>
+      <nav>{nav.map(([texto, href]) => <a href={href}>{texto}</a>)}</nav>
+      <a class="boton" href="/#regalo">{accion}</a>
     </div></header>
     <main><slot /></main>
     <footer><div class="col relleno">

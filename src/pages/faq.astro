@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+const preguntas = [
+  ['¿Qué es SYON?', 'Una aplicación de escritorio para streamers: reacciona al chat y a los eventos de Kick y Twitch con comandos, recompensas, voz, música y overlays para OBS. Es la reconstrucción de MiniKick, escrita en Rust.'],
+  ['¿En qué sistemas funciona?', 'La primera versión pública es para Windows x64.'],
+  ['¿Es gratis?', 'Es software libre bajo la GNU GPL v3.0 o posterior: puedes usarlo, leer su código y modificarlo.'],
+  ['¿Por qué Windows me muestra un aviso al instalarlo?', 'El instalador no está firmado, así que SmartScreen puede avisar. Pulsa «Más información» y después «Ejecutar de todas formas».'],
+  ['¿Dónde guarda mis datos?', 'En tu equipo, en %USERPROFILE%\\.SYON. Se conservan al actualizar y al desinstalar. Los tokens de Kick y Twitch quedan en credentials.toml dentro de esa carpeta: no lo compartas.'],
+  ['¿La voz necesita internet?', 'La voz por defecto, Supertonic-3, es local. El instalador descarga su modelo, así que la primera instalación pide conexión. Las voces de Edge son en línea y envían el texto a Microsoft para generar el audio.'],
+  ['¿Está afiliado a Kick, Twitch o YouTube?', 'No. Es un proyecto independiente. Algunas funciones, como la música de YouTube y parte de la conexión con Kick, usan interfaces no oficiales que pueden cambiar o dejar de funcionar.'],
+  ['¿Cómo actualizo SYON?', 'En Ajustes → Acerca de pulsa Buscar y después Actualizar. SYON comprueba la firma del autor antes de instalar. También puedes ejecutar el instalador nuevo encima del anterior.'],
+  ['He encontrado un fallo, ¿dónde lo cuento?', 'En los issues del repositorio de GitHub, indicando la versión y qué hacías cuando ocurrió.'],
+];
+---
+<Base titulo="FAQ · SYON" accion="Descargar">
+  <section><div class="col relleno faq">
+    <p class="etiqueta">FAQ</p>
+    <h1 class="titulo">Preguntas frecuentes</h1>
+    {preguntas.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    <p class="nota">¿Falta algo? <a href="https://github.com/Andro2k/SYON/issues">Abre un issue ↗</a></p>
+  </div></section>
+</Base>

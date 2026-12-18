@@ -10,6 +10,7 @@ La fecha y el enlace de descarga se cambian en `src/config.js`.
 En Netlify: "Add new project" → "Import an existing project" → elegir este repositorio.
 
 ## Estreno
-`netlify/edge-functions/estreno.js` muestra `/estreno/` a partir de la fecha de `src/config.js`.
+`netlify/edge-functions/estreno.js` muestra `/estreno/`, `/docs`, `/faq` y `/changelog` a partir de la fecha de `src/config.js`.
 Para verlo antes, crea en Netlify la variable `PREVIEW_KEY` (ámbito Functions), vuelve a
-desplegar y abre `/?preview=TU_CLAVE`.
+desplegar y abre `/?preview=TU_CLAVE` (guarda una cookie para recorrer todas las páginas).
+Las versiones del changelog se añaden en `src/data/changelog.js`.
