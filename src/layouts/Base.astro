@@ -1,6 +1,7 @@
 ---
 import '../styles.css';
 import Fondo from '../components/Fondo.astro';
+import Navidad from '../components/Navidad.astro';
 const enlaces = [['Docs', '/docs'], ['FAQ', '/faq'], ['Changelog', '/changelog']];
 const { titulo, accion, accionHref = '/#regalo', nav = enlaces } = Astro.props;
 ---
@@ -23,6 +24,7 @@ const { titulo, accion, accionHref = '/#regalo', nav = enlaces } = Astro.props;
       <nav>{nav.map(([texto, href]) => <a href={href}>{texto}</a>)}</nav>
       <a class="boton" href={accionHref}>{accion}</a>
     </div></header>
+    <Navidad />
     <main><slot /></main>
     <footer><div class="col relleno">
       <a class="marca" href="/"><img src="/syon.svg" alt="" width="36" height="36" loading="lazy" decoding="async" />SYON</a>

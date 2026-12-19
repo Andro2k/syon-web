@@ -13,9 +13,12 @@ export function iniciar(contenedor, svg) {
   const luz = new DirectionalLight(0xffffff, 2.6);
   luz.position.set(2, 3, 5);
   escena.add(luz);
-  const luz2 = new DirectionalLight(0x8fb4ff, 1.4);
+  const luz2 = new DirectionalLight(0xff5a4d, 1.5);
   luz2.position.set(-4, -2, 2);
   escena.add(luz2);
+  const luz3 = new DirectionalLight(0x3ddc84, 1.3);
+  luz3.position.set(4, -1, 2);
+  escena.add(luz3);
 
   const material = new MeshStandardMaterial({ color: 0xf2f2f2, metalness: 0.3, roughness: 0.35 });
   const pieza = new Group();

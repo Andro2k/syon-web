@@ -1,20 +1,80 @@
 <div class="fondo" aria-hidden="true">
   <i class="luz"></i>
   <div class="mascara"><i class="malla"></i></div>
+  <i class="foco"></i>
+  <canvas class="nieve"></canvas>
 </div>
+<script>
+  // Nieve que se aparta del cursor, con un foco de luz cálida que lo sigue.
+  const lienzo = document.querySelector<HTMLCanvasElement>('.fondo .nieve')!;
+  const foco = document.querySelector<HTMLElement>('.fondo .foco')!;
+  const ctx = lienzo.getContext('2d')!;
+  const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const raton = { x: -999, y: -999, fx: -999, fy: -999 };
+  let w = 0, h = 0, dpr = 1;
+  type Copo = { x: number; y: number; r: number; vy: number; vx: number; fase: number; a: number };
+  let copos: Copo[] = [];
+  const nuevo = (alto: boolean): Copo => {
+    const r = 1 + Math.random() * 2.6;
+    return { x: Math.random() * w, y: alto ? Math.random() * h : -10, r, vy: 0.25 + r * 0.18, vx: 0, fase: Math.random() * 6.28, a: 0.35 + Math.random() * 0.5 };
+  };
+  const ajustar = () => {
+    dpr = Math.min(devicePixelRatio, 1.5);
+    w = innerWidth; h = innerHeight;
+    lienzo.width = w * dpr; lienzo.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    copos = Array.from({ length: Math.round(Math.min(120, (w * h) / 14000)) }, () => nuevo(true));
+  };
+  const dibujar = () => {
+    ctx.clearRect(0, 0, w, h);
+    for (const c of copos) {
+      ctx.fillStyle = `rgba(235, 244, 255, ${c.a})`;
+      ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, 6.283); ctx.fill();
+    }
+  };
+  const RADIO = 130;
+  const paso = () => {
+    for (const c of copos) {
+      c.fase += 0.012;
+      const dx = c.x - raton.x, dy = c.y - raton.y, d = Math.hypot(dx, dy);
+      if (d < RADIO && d > 0) { const f = (1 - d / RADIO) ** 2 * 1.4; c.vx += (dx / d) * f; c.y += (dy / d) * f * 2; }
+      c.vx *= 0.96;
+      c.x += c.vx + Math.sin(c.fase) * 0.35;
+      c.y += c.vy;
+      if (c.y > h + 10 || c.x < -20 || c.x > w + 20) Object.assign(c, nuevo(false), { x: Math.random() * w });
+    }
+    raton.fx += (raton.x - raton.fx) * 0.12; raton.fy += (raton.y - raton.fy) * 0.12;
+    foco.style.transform = `translate3d(${raton.fx - 240}px, ${raton.fy - 240}px, 0)`;
+  };
+  const cuadro = () => {
+    requestAnimationFrame(cuadro);
+    if (document.hidden) return;
+    paso(); dibujar();
+  };
+  ajustar();
+  addEventListener('resize', ajustar);
+  if (reducido) { dibujar(); } else {
+    addEventListener('pointermove', (e) => { raton.x = e.clientX; raton.y = e.clientY; foco.style.opacity = '1'; }, { passive: true });
+    document.addEventListener('pointerleave', () => { raton.x = raton.y = -999; foco.style.opacity = '0'; });
+    cuadro();
+  }
+</script>
 <style>
-  /* Solo se animan transform: así el navegador mueve capas ya pintadas y no repinta la pantalla. */
+  /* Las luces y la rejilla solo animan transform; la nieve se dibuja en un canvas. */
   .fondo { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
   .luz { position: absolute; inset: -25%; will-change: transform;
-    background: radial-gradient(38rem 26rem at 20% 12%, rgba(143, 180, 255, .13), transparent 65%),
-                radial-gradient(34rem 24rem at 82% 30%, rgba(255, 68, 56, .07), transparent 65%),
-                radial-gradient(30rem 22rem at 50% 85%, rgba(143, 180, 255, .08), transparent 65%);
+    background: radial-gradient(38rem 26rem at 18% 12%, rgba(47, 191, 113, .12), transparent 65%),
+                radial-gradient(34rem 24rem at 84% 28%, rgba(229, 72, 63, .12), transparent 65%),
+                radial-gradient(30rem 22rem at 50% 88%, rgba(245, 196, 81, .07), transparent 65%);
     animation: deriva 24s ease-in-out infinite alternate; }
-  .mascara { position: absolute; inset: 0; opacity: .35; mask-image: radial-gradient(ellipse at 50% 0%, #000, transparent 72%); }
+  .mascara { position: absolute; inset: 0; opacity: .3; mask-image: radial-gradient(ellipse at 50% 0%, #000, transparent 72%); }
   .malla { position: absolute; inset: -64px 0 0; will-change: transform;
     background-image: linear-gradient(#222 1px, transparent 1px), linear-gradient(90deg, #222 1px, transparent 1px);
     background-size: 64px 64px; animation: rejilla 8s linear infinite; }
+  .foco { position: absolute; left: 0; top: 0; width: 30rem; height: 30rem; margin: 0; opacity: 0; transition: opacity .4s; will-change: transform;
+    background: radial-gradient(circle, rgba(255, 190, 110, .13), rgba(229, 72, 63, .05) 45%, transparent 70%); }
+  .nieve { position: absolute; inset: 0; width: 100%; height: 100%; }
   @keyframes deriva { to { transform: translate(6%, 4%) scale(1.08); } }
   @keyframes rejilla { to { transform: translateY(64px); } }
-  @media (prefers-reduced-motion: reduce) { .luz, .malla { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .luz, .malla { animation: none; } .foco { display: none; } }
 </style>

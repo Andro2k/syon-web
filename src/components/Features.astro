@@ -1,53 +1,24 @@
 ---
 const features = [
-    [
-        "Comandos",
-        "Responde a tu chat de Kick y Twitch desde un mismo lugar.",
-        [
-            ["Kick", "Sí"],
-            ["Twitch", "Sí"],
-        ],
-    ],
-    [
-        "Voz",
-        "Convierte los mensajes en voz para que no pierdas el hilo del directo.",
-        [
-            ["Motor", "Supertonic-3"],
-            ["Idioma", "Español"],
-        ],
-    ],
-    [
-        "Recompensas",
-        "Haz que los canjes de tu comunidad se vean en tu directo.",
-        [
-            ["Pantalla", "OBS"],
-            ["Avisos", "Webhooks"],
-        ],
-    ],
+  ['Chat unificado', 'Kick y Twitch en una sola pantalla. Escribe a una plataforma o a todas a la vez, con roles, avatares y avisos de borrados, baneos y suscripciones.', [['Plataformas', 'Kick · Twitch'], ['Moderación', 'Silenciar y prohibir']]],
+  ['Comandos', 'Crea comandos con alias, respuesta propia, rol permitido y plataformas, o actívalos por un patrón RegEx. Los puedes activar y desactivar al momento.', [['Esperas', 'Por usuario y comando'], ['Filtros', 'Frases y usuarios']]],
+  ['Recompensas', 'Une una recompensa de puntos con una imagen, un vídeo o un sonido. Eliges el volumen, la escala y la posición en pantalla.', [['Medios', 'Imagen · Vídeo · Audio'], ['Salida', 'OBS']]],
+  ['Música', 'Tu chat pide canciones de YouTube con <code>!sr</code>. Hay cola, playlists, pausa y salto, y un overlay para mostrar lo que suena.', [['Overlay', 'Ancho · Cuadrado'], ['Formatos', 'Compacto · Barra']]],
+  ['Voz', 'SYON lee el chat en voz alta con un modelo local, Supertonic-3, y puedes descargar más voces. También admite las voces de Windows y de Edge.', [['Modelo', 'Local'], ['Voces', 'Femeninas y masculinas']]],
+  ['Widgets', 'Encuesta, marcador, contador de muertes, temporizador, cronómetro, reloj, top de chatters, mensaje fijado, shoutout y los combos y explosiones de emotes.', [['Cantidad', '11 widgets'], ['Control', 'Desde el chat']]],
+  ['Panel', 'Un resumen de tu sesión: mensajes, participantes, comandos pedidos, quién más escribe y los mensajes por minuto. Colocas los paneles como quieras.', [['Datos', 'En directo'], ['Disposición', 'Restablecible']]],
+  ['Webhooks', 'Envía los eventos que elijas a Discord o a cualquier dirección, con una firma para comprobar su origen y reintentos si el destino falla.', [['Destino', 'Discord · URL'], ['Eventos', 'A tu elección']]],
+  ['Registro y ajustes', 'Un registro con búsqueda y filtros por nivel y fecha, seis temas de color, reconexión automática y avisos de lo que ocurre en la app.', [['Temas', '6 incluidos'], ['Registro', 'Buscar y filtrar']]],
 ];
 ---
-
-<section id="funciones">
-    <div class="col relleno">
-        <h2>Tu directo, en un solo lugar.</h2>
-        <p class="intro">
-            Comandos, voz y recompensas sin saltar entre herramientas.
-        </p>
-        <div class="rejilla tres">
-            {features.map(([title, text, filas]) => (
-                <article>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                    <dl>
-                        {filas.map(([k, v]) => (
-                            <div class="fila">
-                                <dt class="etiqueta">{k}</dt>
-                                <dd>{v}</dd>
-                            </div>
-                        ))}
-                    </dl>
-                </article>
-            ))}
-        </div>
-    </div>
-</section>
+<section id="funciones"><div class="col relleno">
+  <h2>Todo lo que hace SYON.</h2>
+  <p class="intro">Nueve herramientas para tu directo, en una sola aplicación.</p>
+  <div class="rejilla tres">
+    {features.map(([title, text, filas]) => (
+      <article><h3>{title}</h3><p set:html={text} />
+        <dl>{filas.map(([k, v]) => <div class="fila"><dt class="etiqueta">{k}</dt><dd>{v}</dd></div>)}</dl>
+      </article>
+    ))}
+  </div>
+</div></section>
