@@ -48,15 +48,37 @@ dl { margin-top: 1.5rem; } dl .fila { border-top: 1px solid var(--linea); paddin
 .titulo { font-size: clamp(2rem, 5vw, 3rem); font-weight: 500; letter-spacing: -.03em; margin: .4rem 0 2rem; }
 .doc { display: grid; grid-template-columns: 12rem 1fr; gap: 3rem; }
 .doc aside { position: sticky; top: 5rem; align-self: start; display: flex; flex-direction: column; gap: .6rem; font-size: .9rem; color: var(--suave); }
-.doc aside a:hover, .nota a, .version .etiqueta a:hover { color: var(--texto); }
-.doc h2, .version h2 { font-size: 1.4rem; font-weight: 500; margin-top: 2.5rem; scroll-margin-top: 5rem; }
-.doc p, .doc li, .version li, .faq p { color: var(--suave); max-width: 42rem; margin-top: .7rem; }
-.doc ul, .version ul { padding-left: 1.2rem; }
+.doc aside a:hover, .nota a { color: var(--texto); }
+.doc h2 { font-size: 1.4rem; font-weight: 500; margin-top: 2.5rem; scroll-margin-top: 5rem; }
+.doc p, .doc li, .faq p { color: var(--suave); max-width: 42rem; margin-top: .7rem; }
+.doc ul { padding-left: 1.2rem; }
 .doc b { color: var(--texto); font-weight: 500; }
 code { font: .85em var(--mono); background: #151515; border: 1px solid var(--linea); border-radius: .25rem; padding: .05rem .35rem; color: var(--texto); }
-.version { border-top: 1px solid var(--linea); padding-top: 1rem; }
-.version h2 { margin-top: .5rem; display: flex; gap: 1rem; align-items: baseline; }
-.version h3 { margin-top: 1.2rem; }
+/* Changelog: versión a la izquierda, línea de tiempo y notas a la derecha. */
+.version { display: grid; grid-template-columns: 13rem 1fr; scroll-margin-top: 5rem; }
+.version .meta { padding-right: 1.5rem; font-size: .85rem; color: var(--suave); }
+.version h2 { font: 500 1.15rem var(--mono); letter-spacing: 0; margin-bottom: .3rem; }
+.version .meta p { display: flex; gap: 1rem; margin-top: .5rem; }
+.version a:hover { color: var(--texto); text-decoration: underline; }
+.version .notas { position: relative; border-left: 1px solid var(--linea); padding: 0 0 3.5rem 2rem; }
+.version:last-child .notas { padding-bottom: 0; }
+.version .notas::before { content: ''; position: absolute; left: -5px; top: .5rem; width: 9px; height: 9px; border-radius: 50%; background: var(--fondo); border: 1px solid #555; }
+.version:first-child .notas::before { background: var(--texto); border-color: var(--texto); }
+.version h3 { display: flex; align-items: center; gap: .6rem; margin: 1.6rem 0 .6rem; }
+.version section:first-child h3 { margin-top: 0; }
+.version h3 svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.version .anadido svg { stroke: #8fd18b; }
+.version .cambiado svg { stroke: #7fb8f5; }
+.version .corregido svg { stroke: #f0b265; }
+.version ul { padding-left: 1.1rem; }
+.version li { color: var(--suave); max-width: 42rem; margin-top: .45rem; }
+.version li b { color: var(--texto); font-weight: 500; }
+@media (max-width: 40rem) {
+  .version { grid-template-columns: 1fr; }
+  .version .meta { padding: 0 0 1rem; }
+  .version .notas { border-left: 0; padding-left: 0; }
+  .version .notas::before { display: none; }
+}
 .faq details { border-top: 1px solid var(--linea); padding: 1rem 0; }
 .faq summary { cursor: pointer; font-weight: 500; list-style: none; }
 .faq summary::after { content: '+'; float: right; color: #777; font-family: var(--mono); }
